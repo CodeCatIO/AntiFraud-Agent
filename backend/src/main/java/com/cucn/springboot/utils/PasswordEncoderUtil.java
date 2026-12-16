@@ -110,6 +110,10 @@ public class PasswordEncoderUtil {
      * 检查存储的密码是否需要从 MD5 迁移到 BCrypt。
      */
     public static boolean needsMigration(String storedHash) {
+        // 空值不是「待迁移」，而是脏数据：迁移会拿用户输入的密码覆盖，必须排除
+        if (storedHash == null || storedHash.isBlank()) {
+            return false;
+        }
         return !isBcryptHash(storedHash);
     }
 }
