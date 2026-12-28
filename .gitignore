@@ -92,3 +92,9 @@ _pre_merge_backup/
 ai-service/data/downloads/
 ai-service/data/**/raw/
 ai-service/data/**/processed/
+
+# ===== AI 工具目录与工作笔记 =====
+.trae/
+findings.md
+progress.md
+task_plan.md
